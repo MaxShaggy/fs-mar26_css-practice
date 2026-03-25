@@ -1,0 +1,62 @@
+.person__photo {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: relative;
+  margin-bottom: var(--spacing-8);
+}
+.person__img {
+  display: block;
+  width: 200px;
+  aspect-ratio: 1;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 50%;
+}
+.person__rank {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: var(--fs-extra-small);
+  font-weight: var(--fw-7);
+  color: var(--color-red-700);
+  background-color: var(--color-white);
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  -webkit-transform: translateY(-50%);
+      -ms-transform: translateY(-50%);
+          transform: translateY(-50%);
+}
+.person__name {
+  font-weight: var(--fw-7);
+  font-size: var(--fs-base);
+  color: var(--color-grey-700);
+  text-align: center;
+}
+.person:hover {
+  background-color: var(--color-grey-300);
+  border-radius: 10px;
+}
+
+.extra {
+  margin-top: var(--spacing-9);
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--color-black);
+}
