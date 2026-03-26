@@ -3,12 +3,28 @@ $border-radius-hover: 10px;
 $rank-size: 32px;
 
 .person {
+  position: relative;
+
   &__photo {
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
     margin-bottom: var(--spacing-8);
+    position: relative;
+  }
+
+  &::before {
+    content: "";
+    width: 220px;
+    height: 287px;
+    border-radius: 10px;
+    background-color: var(--color-grey-300);
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    z-index: -1;
+    opacity: 0;
+    transition: transform .3s 1s;
   }
 
   &__img {
@@ -17,6 +33,7 @@ $rank-size: 32px;
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: $border-radius;
+    transition: border-radius .3s 1s;
   }
 
   &__rank {
@@ -36,6 +53,10 @@ $rank-size: 32px;
     transform: translateY(-50%);
   }
 
+  &__details{
+    position: relative;
+  }
+
   &__name {
     font-weight: var(--fw-7);
     font-size: var(--fs-base);
@@ -43,15 +64,36 @@ $rank-size: 32px;
     text-align: center;
   }
 
+  &:hover ~ article {
+    z-index: -2;
+  }
+
+  &:hover::before {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  &:hover &__img{
+    border-radius: 60px;
+  }
+
   &:hover {
-    background-color: var(--color-grey-300);
-    border-radius: $border-radius-hover;
+    .extra {
+      opacity: 1;
+      z-index: 2;
+    }
   }
 }
 
 .extra {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 220px;
+  transform: translateX(-50%);
   margin-top: var(--spacing-9);
   text-align: center;
   font-size: var(--fs-small);
   color: var(--color-black);
+  opacity: 0;
 }
